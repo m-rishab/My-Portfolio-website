@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
-import { Search, CornerDownLeft, Keyboard, Command, Mail, BookOpen, ArrowUpRight, Eye } from 'lucide-react';
-import { navLinks, profile, keyProjects } from '../data/portfolio';
+import { Search, CornerDownLeft, Keyboard, Command, Mail, ArrowUpRight, Eye, Sun, Moon } from 'lucide-react';
+import { navLinks, profile } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 import { onOpenPalette } from '../lib/palette';
 import { scrollToId, stopSmoothScroll, startSmoothScroll } from '../lib/scroll';
@@ -20,8 +20,10 @@ const EXTERNAL = [
   },
 ];
 
-const buildCommands = (onSelect) => {
+const buildCommands = (theme) => {
   const go = (id) => scrollToId(id, id === 'about' ? 0 : -80);
+  // Show the theme the user would switch to.
+  const themeIcon = theme === 'dark' ? Sun : Moon;
 
   const sections = navLinks.map((link) => ({
     id: `go-${link.href}`,
@@ -32,19 +34,8 @@ const buildCommands = (onSelect) => {
     action: () => go(link.href.slice(1)),
   }));
 
-  const studies = keyProjects.map((p) => ({
-    id: `study-${p.id}`,
-    label: p.title,
-    hint: 'Open case study',
-    icon: BookOpen,
-    keywords: `${p.title} case study ${p.category}`,
-    action: () => onSelect(`case-study:${p.id}`),
-    isStudy: true,
-  }));
-
   return [
     ...sections,
-    ...studies,
     {
       id: 'copy-email',
       label: 'Copy email address',
@@ -52,6 +43,14 @@ const buildCommands = (onSelect) => {
       icon: Mail,
       keywords: 'email copy contact',
       action: 'copy-email',
+    },
+    {
+      id: 'toggle-theme',
+      label: 'Toggle light / dark theme',
+      hint: 'Switch the site theme',
+      icon: themeIcon,
+      keywords: 'theme dark light appearance switch',
+      action: 'toggle-theme',
     },
     {
       id: 'reduced-motion',
@@ -76,15 +75,15 @@ function fuzzyMatch(query, text) {
   return qi === q.length;
 }
 
-export default function CommandPalette({ onCaseStudy }) {
+export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
-  const { reduceMotion, setReduceMotion, showToast } = useTheme();
+  const { theme, toggleTheme, reduceMotion, setReduceMotion, showToast } = useTheme();
 
-  const commands = useMemo(() => buildCommands(onCaseStudy), [onCaseStudy, profile.email, keyProjects]);
+  const commands = useMemo(() => buildCommands(theme), [theme]);
 
   const results = useMemo(() => {
     const filtered = commands.filter(
@@ -155,18 +154,15 @@ export default function CommandPalette({ onCaseStudy }) {
         closePalette();
         return;
       }
+      if (cmd.action === 'toggle-theme') {
+        toggleTheme();
+        showToast(theme === 'dark' ? 'Light mode enabled' : 'Dark mode enabled');
+        closePalette();
+        return;
+      }
       if (cmd.action === 'toggle-motion') {
         setReduceMotion(!reduceMotion);
         showToast(reduceMotion ? 'Motion enabled' : 'Reduced motion enabled');
-        closePalette();
-        return;
-      }
-      if (typeof cmd.action === 'string' && cmd.action.startsWith('case-study:')) {
-        closePalette();
-        onCaseStudy(cmd.action);
-        return;
-      }
-      if (cmd.isStudy) {
         closePalette();
         return;
       }
@@ -179,7 +175,7 @@ export default function CommandPalette({ onCaseStudy }) {
       window.removeEventListener('keydown', onKeyDown);
       startSmoothScroll();
     };
-  }, [open, results, index, reduceMotion, setReduceMotion, showToast, closePalette, onCaseStudy]);
+  }, [open, results, index, theme, toggleTheme, reduceMotion, setReduceMotion, showToast, closePalette]);
 
   useEffect(() => {
     setIndex(0);
@@ -238,13 +234,14 @@ export default function CommandPalette({ onCaseStudy }) {
                         .then(() => showToast(`Email copied — ${profile.email}`))
                         .catch(() => {});
                       closePalette();
+                    } else if (cmd.action === 'toggle-theme') {
+                      toggleTheme();
+                      showToast(theme === 'dark' ? 'Light mode enabled' : 'Dark mode enabled');
+                      closePalette();
                     } else if (cmd.action === 'toggle-motion') {
                       setReduceMotion(!reduceMotion);
                       showToast(reduceMotion ? 'Motion enabled' : 'Reduced motion enabled');
                       closePalette();
-                    } else if (cmd.isStudy) {
-                      closePalette();
-                      onCaseStudy(cmd.action);
                     } else {
                       cmd.action();
                       closePalette();

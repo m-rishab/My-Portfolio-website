@@ -7,9 +7,9 @@ export function ThemeProvider({ children }) {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('portfolio-theme');
       if (savedTheme) return savedTheme;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return 'dark'; // Dark mode default for first-time visitors
     }
-    return 'light';
+    return 'dark';
   });
 
   const [reduceMotion, setReduceMotion] = useState(() => {

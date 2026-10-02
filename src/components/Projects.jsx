@@ -1,25 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { keyProjects, personalProjects } from '../data/portfolio';
 import { SectionHeader } from './ui';
-import ProjectModal from './ProjectModal';
-import { useState, useCallback } from 'react';
-
-const caseStudies = [
-  {
-    ...keyProjects[0],
-    stat: '90% precision · 5K+ queries · 70% effort cut',
-  },
-  {
-    ...keyProjects[1],
-    stat: '10K+ AI Mode links / week',
-  },
-  {
-    ...keyProjects[2],
-    stat: '95% grounded accuracy · hallucination guardrail',
-  },
-];
 
 const extraProjects = personalProjects.filter(
   (p) => p.id !== 'diet-and-workout',
@@ -29,13 +12,13 @@ const chipColor = (cat) => {
   const map = {
     'Machine Learning': 'chip-blue',
     'Generative AI': 'chip-violet',
-    'Analytics': 'chip-green',
+    'Analytics & Pipelines': 'chip-green',
     'Company Project': 'chip-amber',
   };
   return map[cat] || 'chip-blue';
 };
 
-function StackCard({ project, index, total, onOpen }) {
+function StackCard({ project, index, total }) {
   const wrapRef = useRef(null);
   const cardRef = useRef(null);
   const reduce = useReducedMotion();
@@ -55,15 +38,6 @@ function StackCard({ project, index, total, onOpen }) {
     card.style.setProperty('--spotlight-y', `${e.clientY - r.top}px`);
   };
 
-  const open = (e) => {
-    if (project.processDoc) {
-      onOpen(project);
-    } else {
-      e.preventDefault();
-      window.open(project.links?.github || project.links?.live, '_blank');
-    }
-  };
-
   return (
     <div
       ref={wrapRef}
@@ -74,13 +48,7 @@ function StackCard({ project, index, total, onOpen }) {
         ref={cardRef}
         onPointerMove={onPointerMove}
         style={{ scale, filter: reduce ? undefined : `brightness(${dim})` }}
-        className="group relative grid cursor-pointer overflow-hidden rounded-[22px] bg-paper-card shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] min-h-[420px]"
-        onClick={open}
-        role="button"
-        tabIndex={0}
-        data-cursor="OPEN"
-        onKeyDown={(e) => e.key === 'Enter' && open(e)}
-        aria-label={`Open case study: ${project.title}`}
+        className="group relative grid overflow-hidden rounded-[22px] bg-paper-card shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] min-h-[420px]"
       >
         {/* cursor spotlight overlay */}
         <div className="cursor-spotlight pointer-events-none absolute inset-0 z-0" />
@@ -95,7 +63,7 @@ function StackCard({ project, index, total, onOpen }) {
         </span>
 
         {/* content */}
-        <div className="relative z-10 flex flex-col p-7 sm:p-9 lg:p-12 lg:pr-40">
+        <div className="relative z-10 flex flex-col p-7 sm:p-9 lg:p-12">
           <div className="mb-6 flex items-center justify-between gap-4">
             <span className="font-mono text-sm text-muted">
               {String(index + 1).padStart(2, '0')}<span className="opacity-50">/{String(total).padStart(2, '0')}</span>
@@ -110,12 +78,22 @@ function StackCard({ project, index, total, onOpen }) {
             {project.title.split(' ').slice(1).join(' ')}
           </h3>
 
+          {project.company && (
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              {project.company}
+            </p>
+          )}
+
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-body">
             {project.problem}
           </p>
 
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-body">
+            {project.approach}
+          </p>
+
           <div className="mt-6 max-w-2xl rounded-xl border border-hairline bg-paper px-4 py-3.5">
-            <p className="font-mono text-sm font-medium text-ink">{project.stat}</p>
+            <p className="font-mono text-sm font-medium text-ink">{project.metric}</p>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -129,7 +107,6 @@ function StackCard({ project, index, total, onOpen }) {
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="inline-flex items-center gap-1 rounded-md bg-[#2f5ce8]/10 px-2 py-1 font-mono text-[11px] text-[#2f5ce8] transition-colors hover:bg-[#2f5ce8]/15"
                 aria-label={`Live demo of ${project.title}`}
               >
@@ -139,14 +116,9 @@ function StackCard({ project, index, total, onOpen }) {
           </div>
 
           <div className="mt-auto pt-8">
-            <span className="inline-flex items-center gap-2 font-semibold text-ink transition-colors group-hover:text-[#2f5ce8]">
-              {project.processDoc ? 'Read the case study' : 'View project'}
-              <ArrowRight
-                size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1.5"
-                style={{ color: '#2f5ce8' }}
-              />
-            </span>
+            <p className="max-w-2xl border-l-2 border-[#2f5ce8]/40 pl-4 text-[14px] leading-relaxed text-body">
+              {project.outcome}
+            </p>
           </div>
         </div>
       </motion.article>
@@ -155,10 +127,6 @@ function StackCard({ project, index, total, onOpen }) {
 }
 
 export default function ProjectsSection() {
-  const [activeProject, setActiveProject] = useState(null);
-  const onOpen = useCallback((project) => setActiveProject(project), []);
-  const closeModal = useCallback(() => setActiveProject(null), []);
-
   return (
     <section id="projects" className="relative bg-charcoal aurora-bg film-grain py-16 sm:py-20 md:py-28">
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
@@ -166,17 +134,16 @@ export default function ProjectsSection() {
           dark
           index="01"
           tag="Selected Work"
-          title="Case studies"
+          title="Featured work"
         />
 
         <div className="flex flex-col gap-6 pb-[10vh]">
-          {caseStudies.map((project, i) => (
+          {keyProjects.map((project, i) => (
             <StackCard
               key={project.id}
               project={project}
               index={i}
-              total={caseStudies.length}
-              onOpen={onOpen}
+              total={keyProjects.length}
             />
           ))}
         </div>
@@ -212,8 +179,6 @@ export default function ProjectsSection() {
           </div>
         </div>
       </div>
-
-      {activeProject && <ProjectModal project={activeProject} onClose={closeModal} />}
     </section>
   );
 }

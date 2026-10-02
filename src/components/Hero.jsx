@@ -4,6 +4,7 @@ import { profile } from '../data/portfolio';
 import profilePhoto from '../../assets/img/Rishab-new.webp';
 import { magnetic } from '../lib/animex';
 import { useTheme } from '../context/ThemeContext';
+import NeuralMeshCanvas from './NeuralMeshCanvas';
 
 const techKeywords = [
   'AI EVALUATION', 'RAG SYSTEMS', 'GOOGLE SQL', 'DASHBOARDS',
@@ -103,6 +104,7 @@ export default function Hero({ ready }) {
       id="about"
       className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-charcoal film-grain aurora-bg"
     >
+      <NeuralMeshCanvas />
       <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-40">
         {/* Giant name */}
         <h1 className="font-display font-extrabold uppercase text-[clamp(2.75rem,9.5vw,8rem)] leading-[0.92] tracking-[-0.035em] text-headline">
@@ -149,10 +151,9 @@ export default function Hero({ ready }) {
         <div className="mt-8 sm:mt-10 grid gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <MaskedLine delay={320} ready={masksReady}>
             <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted-dark">
-              I analyze <span className="serif-accent text-[1.05em] text-[#8fabf6]">billions</span> of search queries,
-              build automated{' '}
-              <span className="serif-accent text-[1.05em] text-[#8fabf6]">evaluation</span>{' '}
-              systems for AI answers, and turn raw data into insights teams actually trust.
+              I build automated <span className="serif-accent text-[1.05em] text-[#8fabf6]">evaluation systems</span> for
+              Google Search AI answers, design low-latency <span className="serif-accent text-[1.05em] text-[#8fabf6]">voice agents</span>,
+              and build practical data pipelines teams can actually trust.
             </p>
           </MaskedLine>
           <MaskedLine delay={420} ready={masksReady}>

@@ -10,8 +10,6 @@ import CustomCursor from './components/CustomCursor';
 import SideRail from './components/SideRail';
 import CommandPalette from './components/CommandPalette';
 import SmoothScroll from './components/SmoothScroll';
-import ProjectModal from './components/ProjectModal';
-import { keyProjects } from './data/portfolio';
 
 const ProjectsSection = lazy(() => import('./components/Projects'));
 const ExperienceSection = lazy(() => import('./components/Experience'));
@@ -30,20 +28,8 @@ function SectionLoader() {
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
-  const [globalStudy, setGlobalStudy] = useState(null);
 
   const onPreloaderComplete = useCallback(() => setLoaded(true), []);
-
-  const handlePaletteStudy = useCallback(
-    (cmd) => {
-      const id = cmd.replace('case-study:', '');
-      const project = keyProjects.find((p) => p.id === id);
-      if (project) setGlobalStudy(project);
-    },
-    [],
-  );
-
-  const closeStudy = useCallback(() => setGlobalStudy(null), []);
 
   return (
     <ThemeProvider>
@@ -76,11 +62,9 @@ export default function App() {
         <ScrollProgressBar />
         <SmoothScroll />
 
-        {globalStudy && <ProjectModal project={globalStudy} onClose={closeStudy} />}
-
         <Preloader onComplete={onPreloaderComplete} />
 
-        <CommandPalette onCaseStudy={handlePaletteStudy} />
+        <CommandPalette />
 
         <div className="relative z-10">
           <Navbar />
