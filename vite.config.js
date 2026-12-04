@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 function extractCvPlugin() {
-  const cvPath = resolve('public/RishabhCV.pdf');
+  const cvPath = resolve('public/Rishabh_Mishra_CV.pdf');
 
   function extractCv() {
     execFileSync('node', ['scripts/extract-cv.mjs'], { stdio: 'inherit' });

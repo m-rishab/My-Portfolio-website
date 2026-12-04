@@ -1,11 +1,11 @@
 export const profile = {
   name: 'Rishabh Mishra',
-  title: 'AI Engineer & Data Analyst',
+  title: 'AI Engineer',
   email: 'rish.mishra130801@gmail.com',
   phone: '+91-9650411517',
   location: 'Gurugram / Faridabad, India',
-  cvUrl: 'https://drive.google.com/file/d/1nof1qCZEbznEaUdwiXV41xYcjRcWsQvh/view?usp=sharing',
-  cvPreviewUrl: 'https://drive.google.com/file/d/1nof1qCZEbznEaUdwiXV41xYcjRcWsQvh/preview',
+  cvUrl: '/Rishabh_Mishra_CV.pdf',
+  cvPreviewUrl: '/Rishabh_Mishra_CV.pdf',
   social: {
     linkedin: 'https://www.linkedin.com/in/rishabhh-mishra/',
     github: 'https://github.com/m-rishab',
@@ -20,29 +20,29 @@ export const profile = {
     {
       value: 90,
       suffix: '%',
-      label: 'Human Agreement Rate',
-      sublabel: 'Automated AI grading matched expert human reviewers across 1,000+ daily search answers',
+      label: 'AutoRater Precision',
+      sublabel: 'Evaluating 1,000+ Google AI Mode responses per day with semantic similarity and LLM-as-a-Judge',
       highlight: 'AI Evaluation at Google xWS',
     },
     {
       value: 90,
       suffix: '%',
-      label: 'Manual Review Time Saved',
-      sublabel: 'Replaced slow manual quality checks with an automated evaluation pipeline',
-      highlight: 'Quality Review Cut',
+      label: 'Routine QA Automated',
+      sublabel: 'Automated 90% of routine quality reviews with an ML AutoRater',
+      highlight: 'Automated Evaluation',
     },
     {
       value: 10,
       suffix: 'K+',
       label: 'Weekly AI Answers Audited',
-      sublabel: 'Automated data pipelines collecting and checking Google AI Mode answers across millions of queries',
+      sublabel: '5+ Python and SQL workflows supporting evaluation across 3M+ search queries',
       highlight: 'Production Data Pipeline',
     },
     {
       value: 95,
       suffix: '%',
-      label: 'Voice Call Success Rate',
-      sublabel: 'Completed phone calls without hallucination on CloserX.ai voice agents with sub-400ms audio latency',
+      label: 'Script Completion',
+      sublabel: 'Measured across 10,000+ simulated CloserX.ai calls with confidence-aware retrieval',
       highlight: 'Real-Time Voice AI',
     },
   ],
@@ -54,11 +54,11 @@ export const experience = [
     company: 'HighSpring (Client: Google xWS Search Program)',
     companyDisplay: 'HighSpring · Google xWS Search Program',
     companyLogo: 'https://www.highspring.com/wp-content/uploads/sites/2/2026/01/logo-highspring-agility-at-work.svg',
-    companyLogoClassName: 'bg-[#062238]',
+    companyLogoClassName: 'bg-black',
     companyLogoFrameClassName: 'h-10 w-28',
     companyWebsite: 'https://www.highspring.com',
     companyDescription:
-      'HighSpring (formerly Vaco Holdings) supports Google extended workforce operations across search quality, model evaluation, and analytics.',
+      'AI evaluation and analytics work at HighSpring for the Google xWS Search Program.',
     companyContext:
       'Google extended workforce program focused on grading AI search responses, catching content errors, and tracking model benchmarks.',
     roles: [
@@ -69,13 +69,12 @@ export const experience = [
     period: 'Dec 2024 - Present',
     type: 'Full-time',
     summary:
-      'I evaluate AI search answers for Google Search programs. I build automated scoring systems that check answer accuracy, create data pipelines that pull 10,000+ answers a week to spot bugs early, and build dashboards that compare Google AI Mode with ChatGPT and Perplexity.',
+      'At HighSpring, I help test Google Search AI answers, find common errors, and build Python and SQL workflows that make reviews faster.',
     highlights: [
-      'Built an automated scoring system that rates AI search answers on helpfulness, accuracy, and safety—matching senior human reviewers 90% of the time and cutting manual QA review time by 90%.',
-      'Built automated data extraction pipelines that collect and clean 10,000+ Google AI Mode answers every week across 3M+ queries, alerting the team whenever tables, cards, or citations fail to render.',
-      'Automated Wikipedia content gap audits across 5 global languages using a Gemini Search Grounding pipeline, cutting research turnaround time from days to minutes (90% faster).',
-      'Created executive dashboards in GoogleSQL tracking 40+ key quality metrics comparing Google AI Mode against ChatGPT and Perplexity for weekly leadership reviews.',
-      'Served as lead technical point of contact across a 15-person analyst team, maintaining a 95% quality rating across all client deliverables.',
+      'Automated 90% of routine QA reviews with an ML AutoRater combining semantic similarity and LLM-as-a-Judge, evaluating 1,000+ Google AI Mode responses per day at 90% precision.',
+      'Improved a prompt-tuned Gemini intent and modality classifier from 76% to 92% F1 on a 500-query human-labeled test set; labeled 25,000+ queries and reduced manual labeling from 16 to 3 hours per week.',
+      'Developed 5+ Python/SQL ETL and entity-extraction workflows processing 10,000+ AI responses per week and supporting evaluation and knowledge-coverage analysis across 3M+ search queries.',
+      'Created GoogleSQL dashboards tracking 40+ performance metrics across Google AI Mode, ChatGPT, and Perplexity to identify response-quality gaps and prioritize investigations.',
     ],
     tags: ['AI Evaluation', 'GoogleSQL', 'Python', 'Gemini API', 'BigQuery', 'Dashboards'],
   },
@@ -90,19 +89,18 @@ export const experience = [
     companyDescription:
       'TheFinansol develops enterprise conversational AI tools, including CloserX.ai for automated customer support and sales phone calls.',
     companyContext:
-      'Engineered the conversation state machine, document retrieval, and sub-400ms audio streaming for CloserX.ai voice agents.',
+      'Engineered document-to-dialogue flows, confidence-aware retrieval, and streaming with under 400 ms time-to-first-audio for CloserX.ai voice agents.',
     role: 'AI Engineer Intern — Conversational Voice AI',
     location: 'New Delhi, India',
     period: 'May 2024 - Sep 2024',
     type: 'Internship',
     summary:
-      'Helped build CloserX.ai, an enterprise platform for autonomous AI phone agents. I designed conversation flows that stay strictly on script, connected live tools like calendar booking, and cut voice reply delay down to under 400 milliseconds so calls feel completely natural.',
+      'At CloserX.ai, I built phone agents that turn business instructions into guided conversations, use tools when needed, and respond quickly.',
     highlights: [
-      'Architected the conversation flow for CloserX.ai autonomous phone agents, allowing businesses to turn standard operating procedures into voice bots in seconds.',
-      'Built a document parser that extracts key rules and business policies from uploaded PDFs in under 5 seconds to configure new agent dialogue trees in Claude.',
-      'Connected 4 real-time tools—calendar slot booking, live call transfer, knowledge search, and call wrap-up—keeping conversations on track without crashing or repeating.',
-      'Integrated vector search (FAISS) with strict confidence checks (>0.82 similarity), ensuring the bot only answers from verified company documents and never guesses.',
-      'Optimized the streaming text-to-speech pipeline (FastAPI + Coqui XTTS-v2), cutting voice latency by 30% to achieve sub-400ms response time for natural back-and-forth conversation.',
+      'Built a document-to-dialogue workflow extracting 30+ entities in under 5 seconds from uploaded SOPs to generate eight-state dialogue flows.',
+      'Integrated four function-calling tools for calendar booking, call transfer, termination, and knowledge-base search with state-aware routing.',
+      'Implemented FAISS retrieval with cosine-similarity confidence routing above 0.82, achieving 95% script completion across 10,000+ simulated calls.',
+      'Reduced time-to-first-audio by 30% to under 400 ms using asynchronous FastAPI streaming and Coqui XTTS-v2.',
     ],
     tags: ['Voice AI', 'Claude 3.5', 'FastAPI', 'Vector Search (FAISS)', 'Tool Calling', 'Streaming TTS'],
   },
@@ -127,13 +125,13 @@ export const education = {
 
 export const publications = [
   {
-    title: 'Trust-scoring methodology for the Dataset Auditor',
-    venue: 'Independent Research · Zenodo',
-    year: '2025',
+    title: 'DataSentinel: An Evidence-Based Framework for Automated Trust Assessment of Public Machine Learning Datasets',
+    venue: 'Technical Report · Zenodo',
+    year: '2026',
     doi: '10.5281/zenodo.22163208',
     doiUrl: 'https://doi.org/10.5281/zenodo.22163208',
     description:
-      'A deterministic 8-dimensional audit framework that inspects open-source training datasets for copyright licenses, quality defects, duplicate rows, and personal data leaks, producing a simple 0–100 trust score.',
+      'An eight-dimensional audit framework with a deterministic 0–100 trust score, keeping statistical scoring separate from LLM-generated explanations.',
   },
 ];
 
@@ -150,7 +148,7 @@ export const skills = [
       'Claude 3.5',
       'Google Gemini',
       'OpenAI GPT-4o',
-      'LLaMA',
+      'Gemma',
       'LangChain',
       'LangGraph',
       'Tool Calling & Function Calling',
@@ -176,10 +174,11 @@ export const skills = [
       'Pandas',
       'NumPy',
       'GoogleSQL',
-      'Power BI',
-      'Tableau',
+      'SciPy',
+      'Plotly',
+      'Excel',
       'ETL Data Pipelines',
-      'A/B Testing',
+      'Statistical Analysis',
     ],
   },
   {
@@ -189,8 +188,8 @@ export const skills = [
       'RAG Systems',
       'LLM-as-a-Judge',
       'FAISS Vector Search',
-      'Chroma DB',
-      'pgvector',
+      'Pydantic',
+      'Precision & Recall Monitoring',
       'Evaluation Rubrics',
     ],
   },
@@ -200,10 +199,16 @@ export const skills = [
     items: [
       'FastAPI',
       'Docker',
-      'Kubernetes (K8s)',
+      'Streamlit',
+      'REST APIs & SSE',
       'Google Cloud (Vertex AI, BigQuery)',
       'CI/CD Workflows',
     ],
+  },
+  {
+    category: 'Knowledge Graphs',
+    summary: 'Finding gaps and resolving entities across multilingual knowledge systems.',
+    items: ['SPARQL', 'Freebase', 'Entity Linking', 'Entity Resolution', 'Ontology Modeling', 'Taxonomy Design'],
   },
 ];
 
@@ -214,43 +219,43 @@ export const keyProjects = [
     company: 'HighSpring (Client: Google xWS)',
     category: 'Company Project',
     badge: 'Production Grader',
-    metric: '90% Human Agreement · 90% Review Time Saved',
+    metric: '90% Precision · 90% Routine QA Automated',
     problem:
       'Grading thousands of AI search answers by hand was slow, costly, and different human reviewers often scored the exact same answer differently.',
     approach:
       'Built an automated grading system using Python and Gemini. It scores each answer against Google\'s helpfulness guidelines—measuring intent match, readability, factual accuracy, and safety—using semantic similarity and structured LLM-as-a-Judge evaluation.',
     outcome:
-      'The system grades 1,000+ answers daily with 90% agreement to senior human reviewers, cutting manual review time by 90% and reducing turnaround from days to minutes.',
+      'The system evaluates 1,000+ Google AI Mode responses daily at 90% precision and automates 90% of routine QA reviews.',
     tech: ['Python', 'Gemini API', 'Semantic Similarity', 'LLM-as-a-Judge', 'GoogleSQL', 'Scikit-learn'],
   },
   {
-    id: 'ai-mode-extraction',
-    title: 'Google AI Mode & Knowledge Gap Pipeline',
+    id: 'multimodal-ai-evaluator',
+    title: 'Multimodal AI Quality & Triggering Evaluator',
     company: 'HighSpring (Client: Google xWS)',
-    category: 'Analytics & Pipelines',
-    badge: 'Billion-Scale Ingestion',
-    metric: '10,000+ Answers / Week · 5M+ Records Ingested',
+    category: 'AI Evaluation',
+    badge: 'Multimodal Quality',
+    metric: 'Intent · Retrieval · Rendering',
     problem:
-      'Google AI Mode answers were sometimes missing tables, cards, or citations, and regional search results lacked local Wikipedia information across global languages.',
+      'Visual AI responses can fail through incorrect image-tool triggering, retrieval, or rendering.',
     approach:
-      'Built a fast, lightweight Python data pipeline that pulls structured AI answer data directly over HTTP (without slow headless browsers) and ran automated AI search queries to detect missing regional Wikipedia topics.',
+      'Designed automated checks against labeled query intent, parsing image-tool calls and UI metadata. Defined precision, recall and false-negative monitoring for regression analysis.',
     outcome:
-      'Extracted and audited 10,000+ AI Mode links every week across 3M+ query batches, identifying a 35% cross-lingual content gap and cutting audit time by 90%.',
-    tech: ['Python', 'GoogleSQL', 'Gemini API', 'XGBoost', 'HTTP Pipelines', 'Dashboards'],
+      'Deployed a Streamlit dashboard and REST audit endpoint in a containerized GCP application with CI/CD testing gates and weekly regression runs.',
+    tech: ['Python', 'SQL', 'Pandas', 'Pydantic', 'Streamlit', 'Docker', 'GCP'],
   },
   {
     id: 'closerx-voice-engine',
     title: 'CloserX.ai Conversational Voice Engine',
     company: 'TheFinansol',
     category: 'Conversational Voice AI',
-    badge: 'Sub-400ms Voice',
-    metric: '95% Call Success · Sub-400ms Voice Latency',
+    badge: 'Fast First Audio',
+    metric: '95% Script Completion · Under 400ms to First Audio',
     problem:
       'Customer service phone bots often sound robotic, hallucinate false promises, or take 2+ seconds to reply, making callers hang up.',
     approach:
       'Engineered a predictable conversation engine using Claude with an 8-stage state machine, connected real-time calendar and transfer tools, and set up a low-latency audio streaming pipeline.',
     outcome:
-      'Achieved sub-400ms voice response time and a 95% successful completion rate across 10,000+ simulated phone calls, with zero off-script hallucinations.',
+      'Achieved 95% script completion across 10,000+ simulated calls and reduced time-to-first-audio by 30% to under 400 ms.',
     tech: ['Claude 3.5', 'FastAPI', 'Coqui XTTS-v2', 'FAISS', 'State Machines', 'Tool Calling'],
   },
 ];
@@ -265,10 +270,10 @@ export const personalProjects = [
     problem:
       'How can engineering teams verify that an open-source dataset is legal, clean, and safe before using it to train AI models?',
     approach:
-      'Built a team of 5 specialized AI agents (using LangGraph) that scan datasets for copyright licenses, quality defects, duplicate rows, and personal data leaks, generating an easy-to-read 0–100 trust score.',
+      'Built a multi-agent LangGraph application auditing 500+ datasets across eight quality dimensions, with a deterministic 0–100 trust score separate from LLM explanations.',
     outcome:
-      'Created a full web app and CI/CD audit gate with live streaming results. Published the trust-scoring methodology on Zenodo with a recognized research DOI.',
-    tech: ['FastAPI', 'LangGraph', 'Docker', 'Kubernetes', 'React', 'Tailwind', 'SQLite'],
+      'Created a web app with SSE progress streaming, SQLite report storage and a configurable CI quality gate. Published the methodology as a technical report.',
+    tech: ['FastAPI', 'LangGraph', 'NVIDIA Nemotron', 'Docker', 'React', 'SQLite'],
     links: {
       github: 'https://github.com/m-rishab/DataSentinal',
       live: 'https://dataasentinal.onrender.com',
@@ -335,18 +340,17 @@ export const personalProjects = [
 // Every href must match an existing section id, otherwise the navbar
 // cannot highlight or scroll to it.
 export const navLinks = [
-  { label: 'Work', href: '#projects' },
+  { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Now', href: '#now' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const about = {
   summary:
-    'I’m an AI engineer and data analyst with 2.5+ years of experience building real-world AI systems. At Google xWS via HighSpring, I evaluate AI search answers at massive scale. At TheFinansol, I built low-latency conversational voice bots for phone automation. I focus on production AI: fast response times, measurable accuracy, and clean data pipelines.',
+    'I’m an AI engineer building evaluation systems for Google Search AI Mode through HighSpring and conversational voice agents at TheFinansol. I focus on measurable model quality, clear data pipelines and reliable products.',
   story:
-    'I started out in college building practical machine learning models for loan approvals and sentiment analysis. That curiosity grew into building low-latency conversational voice agents at TheFinansol and automated evaluation systems for Google Search at HighSpring. Whether I\'m grading millions of search queries or building multi-agent audit tools, my goal is always the same: make AI practical, measurable, and reliable for real users.',
+    'I started out in college building practical machine learning models for loan approvals and sentiment analysis. That curiosity grew into building low-latency conversational voice agents at TheFinansol and automated evaluation systems for Google Search at HighSpring. Across response evaluation and multi-agent dataset audits, my goal is to make AI practical, measurable, and reliable for real users.',
   focus: 'AI Engineering · LLM Evaluation · Data Analytics · Voice AI',
 };
 
@@ -370,7 +374,7 @@ export const now = [
 
 export const writing = [
   {
-    date: '2025',
+    date: '2026',
     title: 'Trust-scoring methodology for the Dataset Auditor',
     description: 'A practical 8-step audit framework to verify dataset license, quality, and data safety before model training.',
     tech: ['LangGraph', 'FastAPI', 'Docker', 'Zenodo'],

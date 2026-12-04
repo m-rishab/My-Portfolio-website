@@ -4,17 +4,17 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const cvPath = resolve(rootDir, 'public/RishabhCV.pdf');
+const cvPath = resolve(rootDir, 'public/Rishabh_Mishra_CV.pdf');
 const outputPath = resolve(rootDir, 'src/data/generated-cv.json');
 
 const headingAliases = {
-  summary: ['SUMMARY'],
+  summary: ['SUMMARY', 'PROFESSIONAL SUMMARY'],
   education: ['EDUCATION'],
   experience: ['EXPERIENCE'],
-  skills: ['SKILLS'],
+  skills: ['TECHNICAL SKILLS', 'SKILLS'],
   projects: ['PERSONAL PROJECTS', 'PROJECTS'],
   achievements: ['ACHIEVEMENTS & LEADERSHIPS', 'ACHIEVEMENTS', 'LEADERSHIPS'],
-  certificates: ['CERTIFICATES', 'CERTIFICATIONS'],
+  certificates: ['CERTIFICATES', 'CERTIFICATIONS', 'CERTIFICATIONS & PUBLICATION'],
 };
 
 function cleanText(text) {
@@ -60,7 +60,7 @@ function main() {
   const text = cleanText(rawText);
   const stats = statSync(cvPath);
   const data = {
-    source: '/RishabhCV.pdf',
+    source: '/Rishabh_Mishra_CV.pdf',
     extractedAt: new Date().toISOString(),
     pdfModifiedAt: stats.mtime.toISOString(),
     text,

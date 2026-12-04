@@ -1,93 +1,71 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { ThemeProvider } from './context/ThemeContext';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import NameMarquee from './components/NameMarquee';
-import ScrollProgressBar from './components/ScrollProgressBar';
-import Preloader from './components/Preloader';
-import CustomCursor from './components/CustomCursor';
-import SideRail from './components/SideRail';
-import CommandPalette from './components/CommandPalette';
-import SmoothScroll from './components/SmoothScroll';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Download, ExternalLink, Github, Linkedin, Menu, X } from 'lucide-react';
+import { education, experience, personalProjects, profile } from './data/portfolio';
+import portrait from '../assets/img/Rishab-portrait-hd.webp';
+import './portfolio.css';
 
-const ProjectsSection = lazy(() => import('./components/Projects'));
-const ExperienceSection = lazy(() => import('./components/Experience'));
-const WritingNow = lazy(() => import('./components/WritingNow'));
-const ContactSection = lazy(() => import('./components/Contact'));
-const Footer = lazy(() => import('./components/Footer'));
-const PortfolioChatbot = lazy(() => import('./components/PortfolioChatbot'));
-
-function SectionLoader() {
-  return (
-    <div className="flex h-48 w-full items-center justify-center py-12">
-      <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#2f5ce8]/20 border-t-[#2f5ce8]" />
-    </div>
-  );
+const links = [['Work','#work'],['About','#about'],['Experience','#experience'],['Contact','#contact']];
+function usePageMotion() {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    const site = document.querySelector('.site');
+    const nodes = [...document.querySelectorAll('.proof-inner>div, .section-heading, .project-switcher, .about-grid, .capabilities, .timeline-item, .education, .contact-top, .contact, .contact-bottom, .more-work')];
+    document.querySelector('.contact h2')?.classList.remove('reveal-on-scroll');
+    nodes.forEach(node => { if (!node.classList.contains('contact')) node.classList.add('reveal-on-scroll'); });
+    site?.classList.add('motion-ready');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    nodes.forEach(node => observer.observe(node));
+    const onMove = event => {
+      document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`);
+      document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => { observer.disconnect(); window.removeEventListener('pointermove', onMove); site?.classList.remove('motion-ready'); };
+  }, [reduce]);
 }
 
-export default function App() {
-  const [loaded, setLoaded] = useState(false);
-
-  const onPreloaderComplete = useCallback(() => setLoaded(true), []);
-
-  return (
-    <ThemeProvider>
-      <div className="relative min-h-screen bg-paper text-ink">
-        <Helmet>
-          <title>Rishabh Mishra | AI Engineer & Data Scientist</title>
-          <meta
-            name="description"
-            content="AI Engineer specializing in large-scale search analytics, automated GenAI evaluation, and RAG systems. Currently at Google xWS via Highspring."
-          />
-          <meta property="og:title" content="Rishabh Mishra | AI Engineer & Data Scientist" />
-          <meta
-            property="og:description"
-            content="Building automated evaluation systems for LLMs at Google scale. Experience in RAG, prompt engineering, and billion-scale data analytics."
-          />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://mirishabhh.onrender.com" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="Rishabh Mishra | AI Engineer & Data Scientist" />
-        </Helmet>
-
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[500] focus:rounded-lg focus:bg-charcoal focus:px-4 focus:py-2 focus:text-headline"
-        >
-          Skip to content
-        </a>
-
-        <CustomCursor />
-        <ScrollProgressBar />
-        <SmoothScroll />
-
-        <Preloader onComplete={onPreloaderComplete} />
-
-        <CommandPalette />
-
-        <div className="relative z-10">
-          <Navbar />
-          <SideRail />
-
-          <main id="main-content">
-            <Hero ready={loaded} />
-            <NameMarquee id="marquee" />
-
-            <Suspense fallback={<SectionLoader />}>
-              <ProjectsSection />
-              <ExperienceSection />
-              <WritingNow />
-              <ContactSection />
-            </Suspense>
-          </main>
-
-          <Suspense fallback={null}>
-            <Footer />
-            <PortfolioChatbot />
-          </Suspense>
-        </div>
-      </div>
-    </ThemeProvider>
-  );
+function SectionAtmosphere({ variant, number }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const frontY = useTransform(scrollYProgress, [0, 1], [-75, 95]);
+  const backY = useTransform(scrollYProgress, [0, 1], [80, -105]);
+  const turn = useTransform(scrollYProgress, [0, 1], [-14, 20]);
+  return <div ref={ref} className={`section-atmosphere atmosphere-${variant}`} aria-hidden="true">
+    <motion.div className="ambient-track ambient-track-a" style={reduce ? undefined : { y: frontY, rotate: turn }}><i/></motion.div>
+    <motion.div className="ambient-track ambient-track-b" style={reduce ? undefined : { y: backY }}><i/></motion.div>
+    <motion.span className="ambient-number" style={reduce ? undefined : { y: backY }}>{number}</motion.span>
+  </div>;
 }
+
+const caseStudies = [
+  { n:'01', type:'OPEN-SOURCE PRODUCT', title:'DataSentinel', slogan:'Check a dataset before training AI.', intro:'A tool that checks where a dataset came from, whether it can be used, and whether it contains quality or privacy risks.', stat:'500+', statLabel:'DATASETS AUDITED', secondary:'8 checks · a clear 0–100 score', tabs:['Sample score','How it checks','What it checks'], stack:['LangGraph','FastAPI','React','Docker'], details:[['Why it matters','Teams need to know whether a dataset is safe and useful before they train an AI model with it.'],['What I built','I built a tool that checks datasets step by step, saves a report, and can stop a risky dataset from entering a build. Rules calculate the score; AI explains it in plain language.'],['Result','My CV reports 500+ datasets checked across eight areas. A technical report explains how the scoring works.']], actions:[['Live product','https://dataasentinal.onrender.com'],['GitHub','https://github.com/m-rishab/DataSentinal'],['Technical report','https://doi.org/10.5281/zenodo.22163208']] },
+  { n:'02', type:'HIGHSPRING · GOOGLE XWS', title:'Multimodal AI Evaluator', slogan:'Find out why an AI answer is wrong.', intro:'A system that checks whether AI chose the right image, found the right information, and displayed the answer correctly.', stat:'03', statLabel:'TYPES OF ERRORS', secondary:'Question · information · display', tabs:['How it works','Where it fails','Weekly checks'], stack:['Python','SQL','Streamlit','Pydantic'], details:[['Why it matters','An AI answer with an image can be wrong in three ways: it misunderstood the question, found the wrong information, or displayed the result badly.'],['What I built','I made checks for these errors, tracked how often they happened, and put the results in a dashboard. Weekly runs showed whether fixes kept working.'],['Context','I did this work at HighSpring for the Google xWS Search Program. The diagrams are simplified examples and contain no private work data.']], actions:[] },
+  { n:'03', type:'THEFINANSOL · CLOSERX.AI', title:'Conversational Voice AI', slogan:'An AI phone agent that follows the conversation.', intro:'A voice agent that follows business rules, finds the right information, uses tools, and starts speaking quickly.', stat:'<400', statLabel:'MS UNTIL SPEAKING', secondary:'95% followed the script · 10,000+ test calls', tabs:['A sample call','How it decides','Test results'], stack:['FastAPI','FAISS','Tool calling','Coqui XTTS-v2'], details:[['Why it matters','A phone agent should follow the conversation, take the right action, and respond without an awkward wait.'],['What I built','I turned business documents into a guided call flow, connected booking and other tools, checked whether answers matched the source, and sped up audio streaming.'],['Result','In 10,000+ test calls, the agent followed the script 95% of the time and started speaking in under 400 ms.']], actions:[['CloserX.ai','https://www.closerx.ai']] },
+];
+
+function Header({ onResume }) {
+  const [open,setOpen]=useState(false);
+  const menuRef=useRef(null),triggerRef=useRef(null);
+  useEffect(()=>{ if(!open)return; menuRef.current?.querySelector('button')?.focus(); const onKey=e=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'){const items=[...menuRef.current.querySelectorAll('button,a')];const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}; window.addEventListener('keydown',onKey); document.body.style.overflow='hidden'; return()=>{window.removeEventListener('keydown',onKey);document.body.style.overflow='';triggerRef.current?.focus()} },[open]);
+  return <><header className="header"><div className="shell header-inner"><a className="brand" href="#top" aria-label="Rishabh Mishra back to top">RISHABH<span>.</span></a><nav aria-label="Main navigation">{links.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div className="header-buttons"><button className="header-resume" onClick={onResume}><Download size={16}/><span>Resume</span></button><button ref={triggerRef} className="header-menu" onClick={()=>setOpen(true)} aria-label="Open menu" aria-expanded={open}><Menu size={23}/></button></div></div></header><AnimatePresence>{open&&<motion.div ref={menuRef} className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" initial={{opacity:0,y:-15}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-15}}><div className="mobile-menu-top"><span>MENU / 2026</span><button onClick={()=>setOpen(false)} aria-label="Close menu"><X/></button></div><nav>{links.map(([label,href],i)=><a href={href} key={href} onClick={()=>setOpen(false)}><small>0{i+1}</small>{label}<ArrowUpRight/></a>)}</nav><a className="mobile-menu-mail" href={`mailto:${profile.email}`}>{profile.email} ↗</a></motion.div>}</AnimatePresence></>;
+}
+function ResumeDialog({open,onClose}) { const ref=useRef(null), previous=useRef(null); useEffect(()=>{const d=ref.current;if(open&&!d.open){previous.current=document.activeElement;d.showModal()} if(!open&&d.open)d.close()},[open]); return <dialog ref={ref} className="resume-dialog" onCancel={onClose} onClose={()=>{onClose();previous.current?.focus?.()}} onClick={e=>{if(e.target===ref.current)onClose()}}><div className="resume-top"><div><span className="eyebrow">CURRENT CV</span><h2>Rishabh Mishra <span>— AI Engineer</span></h2></div><button onClick={onClose} aria-label="Close resume"><X/></button></div><div className="resume-actions"><a className="button button-orange" href={profile.cvUrl} download="Rishabh_Mishra_CV.pdf"><Download size={17}/>Download PDF</a><a className="button button-outline" href={profile.cvUrl} target="_blank" rel="noreferrer">Open in tab <ExternalLink size={17}/></a></div><iframe title="Rishabh Mishra CV" src={profile.cvUrl}/><p className="resume-mobile-note">Your current CV is ready. Download the PDF or open it in a new tab to read it on your phone.</p></dialog> }
+function Hero({onResume}) { const reduce=useReducedMotion(); const rise={initial:{opacity:0,y:reduce?0:28},animate:{opacity:1,y:0}}; return <section id="top" className="hero"><div className="hero-atmosphere" aria-hidden="true"><i/><i/><i/></div><div className="shell hero-inner"><div className="hero-copy"><motion.div {...rise} transition={{duration:.5}} className="hero-status"><i/> AVAILABLE FOR AI ENGINEERING ROLES <span>/ INDIA</span></motion.div><motion.p {...rise} transition={{duration:.5,delay:.08}} className="hero-overline">RISHABH MISHRA <span>— AI ENGINEER</span></motion.p><motion.h1 {...rise} transition={{duration:.7,delay:.14}}>I BUILD AI<br/>TOOLS THAT<br/><em>SOLVE PROBLEMS.</em></motion.h1><motion.div {...rise} transition={{duration:.6,delay:.23}} className="hero-copy-bottom"><p>I check AI answers, make data safer to use, and build voice agents that respond fast.</p><div><a className="button button-orange" href="#work">Explore my work <ArrowUpRight size={18}/></a><button className="button button-dark" onClick={onResume}>View resume <ArrowUpRight size={18}/></button></div></motion.div></div><motion.div className="hero-portrait" initial={{opacity:0,scale:reduce?1:.95}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}><img src={portrait} alt="Portrait of Rishabh Mishra" fetchpriority="high"/><div className="portrait-band"><span>RISHABH<br/>MISHRA</span><span>AI / ML<br/>ENGINEER</span></div><span className="portrait-count">01 — 03</span></motion.div></div><div className="shell hero-base"><span>GURUGRAM / INDIA</span><a href="#work">SCROLL TO EXPLORE <ArrowDown size={15}/></a><span>PORTFOLIO / 2026</span></div></section> }
+function Proof(){return <div className="proof"><div className="shell proof-inner"><span>WHAT I BUILT.<br/>WHAT CHANGED.</span><div><strong>1,000+</strong><small>AI answers checked each day</small></div><div><strong>90%</strong><small>precision when flagging issues</small></div><div><strong>40+</strong><small>ways to measure answer quality</small></div></div></div>}
+function Visual({study,view}){ const [sample,setSample]=useState(false); const score=sample?100:75; if(study.n==='01')return <div className="visual visual-data"><span className="visual-label">{view===0?'TRY A SAMPLE CHECK':view===1?'HOW THE TOOL WORKS':'WHAT GETS CHECKED'}</span>{view===0?<><div className="sample-choice"><button className={!sample?'selected':''} onClick={()=>setSample(false)}>Risky data</button><button className={sample?'selected':''} onClick={()=>setSample(true)}>Clean data</button></div><div className="sample-content"><div><strong>{score}<small>/100</small></strong><span>SAMPLE SCORE</span></div><ul>{['License recorded','Source traceable','No personal details','Quality check'].map((c,i)=><li key={c}>{c}<b>{i===2&&!sample?'REVIEW':'PASS'}</b></li>)}</ul></div><p>Sample check. The full tool looks at eight areas.</p></>:view===1?<><div className="flow"><b>DATASET</b><ArrowRight/><b>EIGHT CHECKS</b><ArrowRight/><b>TRUST SCORE</b><ArrowRight/><b>EXPLANATION</b></div><p>The score is calculated from checks; AI explains the result.</p></>:<div className="layers">{['LICENSING & PROVENANCE','QUALITY & COMPLETENESS','PII & SAFETY','EXPLANATION'].map((l,i)=><div key={l}><span>0{i+1}</span><strong>{l}</strong></div>)}</div>}</div>;
+ if(study.n==='02')return <div className="visual visual-eval"><span className="visual-label">{view===0?'HOW THE CHECK WORKS':view===1?'THREE PLACES AN ANSWER CAN FAIL':'REPEATED WEEKLY CHECKS'}</span>{view===0?<div className="eval-screen"><div><strong>QUALITY<br/>EVALUATOR</strong><span>01 / Query intent</span><span>02 / Tool call</span><span>03 / UI metadata</span><span>04 / Result</span></div><section><small>VISUAL RESPONSE AUDIT / 01</small><h4>Is the image<br/>the right answer?</h4><p>Compare intent, tool choice and rendered result.</p><div className="eval-bars"><i/><i/><i/></div></section></div>:view===1?<div className="failure-list">{[['01','INTENT','Should an image appear?'],['02','RETRIEVAL','Was the right material selected?'],['03','RENDERING','Did it display correctly?']].map(r=><div key={r[0]}><span>{r[0]}</span><strong>{r[1]}</strong><small>{r[2]}</small></div>)}</div>:<div className="flow flow-vertical"><b>LABELED QUERIES</b><ArrowDown/><b>AUDIT ENDPOINT</b><ArrowDown/><b>PRECISION / RECALL</b><ArrowDown/><b>ROOT-CAUSE TRIAGE</b></div>}<p>Simple example based on the CV; no private work data is shown.</p></div>;
+ return <div className="visual visual-voice"><span className="visual-label">{view===0?'EXAMPLE PHONE CALL':view===1?'HOW IT CHOOSES WHAT TO DO':'RESULTS FROM MY CV'}</span>{view===0?<div className="call-screen"><div className="call-head"><span><i/> CLOSERX / CALL FLOW</span><span>00:32</span></div><div className="wave">{Array.from({length:40},(_,i)=><i key={i} style={{height:`${15+(i*37)%60}%`}}/>)}</div><p>“I can check availability and help you book a time.”</p><div className="call-tag">INTENT: BOOKING <span>TOOL: CALENDAR</span></div></div>:view===1?<div className="flow flow-vertical"><b>SOP DOCUMENT</b><ArrowDown/><b>EIGHT-STATE DIALOGUE</b><ArrowDown/><b>TOOLS + RETRIEVAL</b><ArrowDown/><b>STREAMING AUDIO</b></div>:<div className="voice-stats"><div><strong>95%</strong><span>SCRIPT COMPLETION</span><small>10,000+ simulated calls</small></div><div><strong>&lt;400ms</strong><span>TIME TO FIRST AUDIO</span><small>30% reduction</small></div></div>}<p>{view===0?'Illustrative dialogue; no real customer audio or transcript.':'Reported in the updated CV.'}</p></div> }
+function CaseDialog({study,onClose}){const ref=useRef(null),previous=useRef(null);useEffect(()=>{previous.current=document.activeElement;ref.current?.showModal();return()=>{ref.current?.close();previous.current?.focus?.()}},[]);return <dialog ref={ref} className="case-dialog" onCancel={onClose} onClick={e=>{if(e.target===ref.current)onClose()}}><div className="case-inner"><div className="case-top"><span>{study.type}</span><button onClick={onClose} aria-label="Close case study"><X/></button></div><span className="eyebrow">{study.n} / CASE STUDY</span><h2>{study.title}</h2><p className="case-slogan">{study.slogan}</p><div className="case-visual"><Visual study={study} view={1}/></div><div className="case-detail">{study.details.map(([heading,body])=><div key={heading}><h3>{heading}</h3><p>{body}</p></div>)}</div>{study.actions.length>0&&<div className="case-links">{study.actions.map(([label,href])=><a href={href} key={href} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={18}/></a>)}</div>}</div></dialog>}
+function Project({study,active=true}){const [view,setView]=useState(0),[open,setOpen]=useState(false),reduce=useReducedMotion();const move=d=>setView(v=>(v+d+3)%3);return <motion.article className={`project project-${study.n}${active?"":" project-inactive"}`} initial={{opacity:0,y:reduce?0:56,scale:reduce?1:.975,clipPath:reduce?"inset(0 0 0 0)":"inset(0 0 9% 0)"}} whileInView={{opacity:1,y:0,scale:1,clipPath:"inset(0 0 0 0)"}} viewport={{once:true,amount:.08}} transition={{duration:reduce?0:.85,ease:[.22,1,.36,1]}}><motion.span className="project-accent-line" initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,amount:.15}} transition={{duration:reduce?0:.9,delay:reduce?0:.16,ease:[.22,1,.36,1]}} aria-hidden="true"/><div className="project-gallery"><div className="gallery-top"><span>{study.type}</span><span>{study.n} / 03</span></div><AnimatePresence mode="wait"><motion.div key={view} className="visual-motion" initial={{opacity:0,x:reduce?0:18}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduce?0:-18}} transition={{duration:reduce?0:.24}}><Visual study={study} view={view}/></motion.div></AnimatePresence><div className="gallery-bottom"><span>{String(view+1).padStart(2,'0')} / 03 &nbsp; {study.tabs[view]}</span><div><button onClick={()=>move(-1)} aria-label={`Previous ${study.title} view`}><ArrowLeft size={19}/></button><button onClick={()=>move(1)} aria-label={`Next ${study.title} view`}><ArrowRight size={19}/></button></div></div></div><div className="project-text"><div className="project-text-top"><span>PROJECT {study.n}</span><span>SELECTED WORK</span></div><h3>{study.title}</h3><p className="project-slogan">{study.slogan}</p><p className="project-intro">{study.intro}</p><div className="project-stat"><strong>{study.stat}</strong><span>{study.statLabel}<small>{study.secondary}</small></span></div><div className="project-tags">{study.stack.map(t=><span key={t}>{t}</span>)}</div><button className="case-open" onClick={()=>setOpen(true)}>Explore case study <ArrowUpRight size={20}/></button></div>{open&&<CaseDialog study={study} onClose={()=>setOpen(false)}/>}</motion.article>}
+function Work(){const [active,setActive]=useState(0);const more=personalProjects.filter(p=>p.id!=='datasentinel'&&p.id!=='diet-workout-gemini');return <section id="work" className="work"><SectionAtmosphere variant="work" number="01"/><div className="shell"><div className="section-heading"><div><span className="eyebrow"><i/> 01 / THE WORK</span><h2>SELECTED<br/><em>WORK.</em></h2></div><p>Three practical AI projects, what they do, and the results behind them.</p></div><div className="project-switcher" role="group" aria-label="Choose featured project">{caseStudies.map((s,i)=><button key={s.n} onClick={()=>setActive(i)} aria-pressed={active===i}><span>{s.n}</span>{s.title}</button>)}</div>{caseStudies.map((s,i)=><Project key={s.n} study={s} active={active===i}/>)}<div className="more-work"><span className="eyebrow">ALSO IN THE LAB</span>{more.map((p,i)=><a href={p.links?.github||p.links?.live} key={p.id} target="_blank" rel="noreferrer"><span>0{i+4}</span><strong>{p.title.split(' — ')[0]}</strong><small>{p.category}</small><ArrowUpRight size={19}/></a>)}</div></div></section>}
+function About(){return <section id="about" className="about"><SectionAtmosphere variant="about" number="02"/><div className="shell"><span className="eyebrow"><i/> 02 / ABOUT ME</span><div className="about-grid"><h2>MORE THAN<br/><em>THE MODEL.</em></h2><div><p className="about-lede">I care about what happens <span>when people actually use AI.</span></p><p>I help teams check if AI answers are useful and accurate. At HighSpring, I work on quality checks for the Google xWS Search Program. Earlier, I built phone-agent workflows at TheFinansol.</p><p>I work across Python, SQL, AI evaluation, search, and simple interfaces that make results easy to act on.</p><div className="capabilities">{[['01','EVALUATE','Check answer quality and catch repeated errors'],['02','ENGINEER','Build APIs, data tools, and AI workflows'],['03','EXPLAIN','Turn results into clear dashboards and reports']].map(([n,h,b])=><div key={n}><span>{n}</span><strong>{h}</strong><small>{b}</small></div>)}</div></div></div></div></section>}
+function Experience(){return <section id="experience" className="experience"><SectionAtmosphere variant="experience" number="03"/><div className="shell"><div className="section-heading"><div><span className="eyebrow"><i/> 03 / THE JOURNEY</span><h2>WHERE I<br/><em>WORKED.</em></h2></div><p>Work on AI answer quality, data analysis, and voice agents.</p></div><div className="timeline">{experience.map((j,i)=><div className="timeline-item" key={j.id}><div className="timeline-meta"><span>0{i+1} / 02</span><span>{j.period}</span></div><div className="timeline-body"><h3>{j.role}</h3><a href={j.companyWebsite} target="_blank" rel="noreferrer">{j.companyDisplay} <ArrowUpRight size={17}/></a><p>{j.summary}</p><details className="timeline-details"><summary>See key results <ArrowDown size={16}/></summary><ul>{j.highlights.slice(0,3).map(h=><li key={h}>{h}</li>)}</ul></details></div></div>)}</div><div className="education"><span>EDUCATION / 2020—2024</span><div><strong>{education.degree}</strong><p>{education.school} · GPA {education.gpa}</p></div></div></div></section>}
+function Contact(){const [copied,setCopied]=useState(false),timer=useRef(null);useEffect(()=>()=>clearTimeout(timer.current),[]);const copy=async()=>{try{await navigator.clipboard.writeText(profile.email);setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),2500)}catch{window.location.href=`mailto:${profile.email}`}};return <section id="contact" className="contact"><SectionAtmosphere variant="contact" number="04"/><div className="shell"><div className="contact-top"><span className="eyebrow"><i/> 04 / WHAT'S NEXT</span><span>HAVE AN IDEA? LET'S TALK.</span></div><h2>LET'S MAKE<br/><em>IT WORK.</em></h2><div className="contact-bottom"><div><p>Looking for AI engineering roles and interesting projects. Send me a note.</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={22}/></a><button className="copy" onClick={copy}>{copied?<Check size={16}/>:<Copy size={16}/>} {copied?'Email copied':'Copy email'}</button><span className="sr-only" role="status">{copied?'Email copied to clipboard':''}</span></div><div className="contact-links"><a href={profile.social.linkedin} target="_blank" rel="noreferrer">LINKEDIN <Linkedin size={18}/></a><a href={profile.social.github} target="_blank" rel="noreferrer">GITHUB <Github size={18}/></a><a href={profile.cvUrl} download="Rishabh_Mishra_CV.pdf">DOWNLOAD CV <Download size={18}/></a></div></div></div></section>}
+function Footer(){return <footer className="footer"><div className="shell"><span>© {new Date().getFullYear()} RISHABH MISHRA</span><span>DESIGNED TO WORK.</span><a href="#top">BACK TO TOP ↑</a></div></footer>}
+export default function App(){const [resumeOpen,setResumeOpen]=useState(false);const {scrollYProgress}=useScroll();const progress=useSpring(scrollYProgress,{stiffness:130,damping:35});usePageMotion();return <div className="site"><motion.div className="scroll-progress" style={{scaleX:progress}} aria-hidden="true"/><div className="cursor-light" aria-hidden="true"/><Helmet><title>Rishabh Mishra — AI Engineer</title><meta name="description" content="Rishabh Mishra is an AI Engineer building evaluation systems, trustworthy data products, and conversational voice AI."/><meta property="og:title" content="Rishabh Mishra — AI Engineer"/><meta property="og:description" content="AI systems that can be measured, trusted, and shipped."/></Helmet><a className="skip" href="#main">Skip to content</a><Header onResume={()=>setResumeOpen(true)}/><main id="main"><Hero onResume={()=>setResumeOpen(true)}/><Proof/><Work/><About/><Experience/><Contact/></main><Footer/><ResumeDialog open={resumeOpen} onClose={()=>setResumeOpen(false)}/></div>}
